@@ -1,0 +1,189 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><title>递归实验室 · 先序遍历</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#061229;color:#ecf7ff;font:16px "Microsoft YaHei",sans-serif;overflow:hidden;--mint:#60ffda;--gold:#ffcf66;--red:#ff747a}button,input,select{font:inherit;color:inherit;border:1px solid #456788;border-radius:11px;background:linear-gradient(#214468,#112942);padding:9px 16px;box-shadow:inset 0 1px #ffffff21,0 3px 0 #040e1c;cursor:pointer;font-weight:bold}button:hover,button.on{border-color:var(--mint);filter:brightness(1.18)}button:disabled{opacity:.4;pointer-events:none}button:active{transform:translateY(2px)}.hot,.on{background:linear-gradient(160deg,#85ffe2,#2adcb7);color:#03243a;border-color:#98ffeb;box-shadow:0 4px #138d84,0 0 24px #39ffcd25}button{white-space:nowrap}b{color:var(--mint)}small,.sub{color:#95b7d4}h1,h2,p{margin:0}#home{height:100vh;display:flex;align-items:center;justify-content:center;gap:5vw;background:radial-gradient(ellipse at 72% 53%,#164877,transparent 49%),radial-gradient(#224363 1px,transparent 1px) 0 0/24px 24px,#061428}#menu{width:33vw;max-width:510px}h1{font-size:5vw;letter-spacing:.02em;margin:1vh 0;color:white;text-shadow:0 5px #254467}#menu h2{font-size:2.3vw;color:var(--mint);letter-spacing:.15em}#levels{display:flex;align-items:center;gap:8px;margin:5vh 0 3vh;color:#a9cbe5}#levels button{flex:1}.mode{display:flex;align-items:center;width:100%;margin:2vh 0;font-size:1.55vw;padding:1.4vh 2vw;gap:1.5vw;text-align:left}.mode span{font: bold 1.6em Consolas}.mode i{margin-left:auto;font-style:normal}#art{width:49vw;max-height:88vh;overflow:visible}.brand{font:bold 14px Consolas;letter-spacing:.2em;color:var(--mint)}
+#lab{height:100vh;display:grid;grid-template-rows:62px 1fr 68px}header,footer,#bar,nav{display:flex;align-items:center;gap:10px}header,footer{padding:0 18px;background:linear-gradient(#152f4b,#0e1c32);border-bottom:1px solid #327598}footer{border-top:1px solid #386789}header strong{font-size:20px}header button{font-size:15px;padding:8px 12px}.sp{flex:1}main{display:flex;min-height:0}aside{width:clamp(160px,16vw,242px);display:flex;flex-direction:column;gap:12px;padding:15px;background:#0d2139;border-right:1px solid #335577;text-align:center}aside h2{font-size:19px}#rack{overflow:auto;flex:1;padding:5px;scrollbar-width:thin}#rack button{width:100%;font: bold 21px Consolas,monospace;margin:4px 0;cursor:grab}#rack .tile{background:linear-gradient(#286ca9,#10365e);border:2px solid #4b9cd0;box-shadow:inset 0 2px 2px #ffffff45,0 3px #061120}#rack .on{outline:2px solid var(--gold)}#rack .stack{font:bold 20px Consolas;border:1px solid #6594b7;background:#204970;border-radius:8px;padding:9px;margin-top:4px}#rack .top{background:#ffce60;color:#331b02}#rack.live{display:flex;flex-direction:column;justify-content:flex-end;background:#041223;border-radius:12px;box-shadow:inset 0 4px 12px #0008}#area{flex:1;min-width:0;display:flex;flex-direction:column}#bar{padding:8px 14px;font-size:14px;background:#0a1a2f;min-height:50px}#bar button{padding:5px 11px}#scroll{overflow:auto;flex:1;background:radial-gradient(#2a4e70 1px,transparent 1px) 0 0/20px 20px,radial-gradient(ellipse,#102b48,#061426);scrollbar-color:#28547a #08152b}#board{display:block;user-select:none}svg text{fill:#edf8ff;font:bold 21px Consolas,"Microsoft YaHei",monospace}svg .code{fill:#a4d9ff}svg .past{fill:#829bb1}svg .now{fill:var(--gold)}.port,.slot,.wire{cursor:pointer}.port:hover circle,.port.focus circle{stroke:white;stroke-width:4;filter:drop-shadow(0 0 5px #fff)}.slot:hover rect{stroke:#62ffe1;fill:#194562}.shake{animation:shake .35s}@keyframes shake{25%,75%{transform:translateX(4px)}50%{transform:translateX(-4px)}}input,#out,pre{background:#041226;border:1px solid #345573;border-radius:10px;font:20px Consolas,monospace;min-width:0;color:var(--gold);padding:11px;cursor:text}#out,input{flex:1;white-space:nowrap;overflow:auto}dialog{background:#0d253e;color:white;border:1px solid #50c9c7;border-radius:20px;padding:26px;width:min(550px,90vw);box-shadow:0 24px 55px #0009}dialog::backdrop{background:#020913ae}dialog p,aside small{line-height:1.75}dialog p{margin:16px 0}dialog nav{justify-content:flex-end;flex-wrap:wrap}#ghost{position:fixed;pointer-events:none;background:#236092;border:2px solid #68ffe0;border-radius:12px;padding:12px;font:bold 22px Consolas;z-index:5;transform:translate(-50%,-55%)}[hidden]{display:none!important}#tip{position:fixed;z-index:6;background:#041226;color:#bfeaff;border:1px solid #49aaff;white-space:pre;padding:13px;pointer-events:none;border-radius:12px;font:17px/1.6 Consolas}#status{color:#bbe1fa}#tools button{width:100%;margin:5px 0}#tools .on{background:#22475d;outline:1px solid currentColor}#rain{position:fixed;inset:0;pointer-events:none;overflow:hidden}#rain i{position:absolute;top:-12px;width:7px;height:13px;animation:fall 2s ease-in forwards}@keyframes fall{to{transform:translateY(103vh) rotate(650deg)}}@media(max-width:1120px){header,footer{padding:0 6px;gap:6px}header strong{font-size:16px}button,header button{padding:7px;font-size:14px}#bar{font-size:13px}aside{padding:9px}}
+</style>
+<section id="home"><div id="menu"><div class="brand">◆　C++　/　RECURSION LAB</div><h1>递归实验室</h1><h2>先序遍历</h2><div id="levels">树的层数 <button onclick="level(2)">2</button><button onclick="level(3)">3</button><button onclick="level(4)">4</button></div><button class="mode hot" onclick="start(0)"><span>▷</span>教师演示<i>›</i></button><button class="mode" onclick="start(1)"><span>⊞</span>自由拼图<i>›</i></button><button class="mode" onclick="start(2)"><span>⚑</span>顺序挑战<i>›</i></button></div><svg id="art" viewBox="0 0 640 600"></svg><button style="position:absolute;top:3vh;right:3vw" class="audio" onclick="sound()">静音</button></section>
+<section id="lab" hidden><header><button onclick="back()">⌂ 首页</button><strong>递归实验室　/　<b id="title"></b></strong><span id="depth"></span><span class="sp"></span><button onclick="info(0)">二叉树</button><button onclick="info(1)">C++ 代码</button><button onclick="info(2)">玩法</button><button class="audio" onclick="sound()">静音</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏</button></header>
+<main><aside><h2 id="side"></h2><div id="rack"></div><div id="tools"></div><small id="note"></small></aside><div id="area"><div id="bar"><span id="status"></span><span class="sp"></span><button onclick="scaleBy(.82)">−</button><button onclick="scaleBy(1.22)">＋</button><button onclick="zoom=1;fit()">全景</button></div><div id="scroll"><svg id="board"></svg></div></div></main>
+<footer id="teacher"><b>输出</b><div id="out"></div><small id="progress"></small><button onclick="step(-999)">重置</button><button id="prev" onclick="step(-1)">上一步</button><button id="next" class="hot" onclick="step(1)">下一步</button><button id="skip" onclick="finish()">跳过回放</button></footer>
+<footer id="student"><button id="undo" onclick="undo()">↶ 撤销</button><button onclick="resetLab()">重置</button><b>输出</b><input id="answer" placeholder="按输出顺序输入数字，用空格分隔" autocomplete="off"><button class="hot" onclick="submitLab()">提交挑战</button></footer></section>
+<dialog id="popup"></dialog><div id="ghost" hidden></div><div id="tip" hidden></div>
+<script>
+// 通过 op 调整输出与左右子树的执行次序。访问顺序与输出顺序分别记录。
+const $=id=>document.getElementById(id),board=$('board'),view=$('scroll'),rack=$('rack'),red='#ff696f',green='#4effc9',gold='#ffce62',blue='#73c8ff',names=['教师演示','自由拼图','顺序挑战'];
+let d,N,mode,steps,k,puzzle,historyLab,bag,tool,anchor,choice,zoom,W,H,ports,edges,auto,timer,replay,muted=true,ctx,drag,shake,hints={};
+const range=n=>Array.from({length:n},(_,i)=>i+1),op=['O','L','R','E'],code=(x,a)=>({O:'cout &lt;&lt; '+x+';',L:'dfs('+2*x+');',R:'dfs('+(2*x+1)+');',E:'return;'})[a],following=a=>op[op.indexOf(a)+1];
+const rect=(x,y,w,h,r,c,s='none',t=1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+t+'"/>',txt=(x,y,v,attr='')=>'<text x="'+x+'" y="'+y+'" '+attr+'>'+v+'</text>',group=(x,y,s)=>'<g transform="translate('+x+' '+y+')">'+s+'</g>';
+const defs='<defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#488ac4"/><stop offset=".24" stop-color="#1e517f"/><stop offset="1" stop-color="#122e50"/></linearGradient>'+[red,green].map((c,i)=>'<marker id="m'+i+'" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="'+c+'"/></marker>').join('')+'</defs>';
+function tree(n){
+ let a='',b='',pos=[[0,0]],size= n==4?56:94;
+ for(let x of range(2**n-1)){let l=Math.floor(Math.log2(x)),X=(x-2**l+.5)*640/2**l,Y=86+l*374/(n-1);pos.push([X,Y]);if(x>1){let [u,v]=pos[x>>1];a+='<path d="M'+u+' '+v+' L'+X+' '+Y+'" stroke="#70caff" stroke-width="8"/>'}
+ b+=group(X,Y,rect(-size/2,-size/2+10,size,size,14,'#091932','#3685a4',3)+rect(-size/2,-size/2,size,size,14,'url(#steel)','#89d7ff',2)+rect(5-size/2,5-size/2,size-10,size-10,11,'#091c35','#38608b',2)+txt(0,size*.16,x,'text-anchor="middle" style="font-size:'+size*.53+'px"')+rect(-12,size/2-4,24,5,2,green))}
+ return defs+'<ellipse cx="320" cy="557" rx="246" ry="27" fill="#0a2945" stroke="#3888bc" stroke-width="4"/><ellipse cx="320" cy="550" rx="192" ry="18" fill="#173f58" stroke="'+green+'" stroke-width="3"/>'+a+b}
+function level(n){d=n;N=2**n-1;$('art').innerHTML=tree(d);document.querySelectorAll('#levels button').forEach(b=>b.classList.toggle('on',+b.textContent==n))}
+level(3)
+function tone(f){if(muted)return;ctx??=new AudioContext();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g).connect(ctx.destination);g.gain.value=.055;g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.19);o.start();o.stop(ctx.currentTime+.2)}
+function sound(){muted=!muted;document.querySelectorAll('.audio').forEach(b=>b.textContent=muted?'静音':'声音开');tone(560)}
+function trace(){
+ let list=[],stack=[],out=[],seen={},lines={},links=[];
+ function snap(x,a,label,wire=''){list.push(structuredClone({stack,out,seen,lines,links,x,a,label,wire}))}
+ snap(0,'','点击「下一步」或按 → 开始执行 dfs(1)')
+ function visit(x){
+ stack.push(x);if(x<=N)seen[x]=x;
+ snap(x,'I','进入 dfs('+x+')　判断 '+x+' ≥ '+(N+1)+'　'+(x>N?'成立':'不成立'))
+ if(x>N)snap(x,'E','满足终止条件，直接返回，不输出')
+ else for(let a of op){
+ lines[x]=a
+ if(a=='O'){out.push(x);snap(x,a,'输出当前节点 '+x)}
+ else if(a=='E')snap(x,a,'dfs('+x+') 执行完毕，准备返回')
+ else{
+ let y=2*x+(a=='R'),call=x+a+'>'+y+'I',ret=y+'E>'+x+following(a)
+ snap(x,a,'调用 dfs('+y+')')
+ links.push(call);visit(y);links.push(ret);lines[x]=following(a)
+ snap(x,'B','dfs('+y+') 返回，回到 dfs('+x+')，下一行 '+code(x,following(a)).replaceAll('&lt;','<'),ret)
+ }}
+ stack.pop()
+ }
+ visit(1);snap(0,'Z','遍历结束，调用栈已清空');return list
+}
+function start(m){
+ $('tip').hidden=true;
+ clearTimeout(timer);mode=m;steps=trace();k=0;zoom=1;replay=false;shake=false;hints={};tool='';anchor=choice=null;drag=null;
+ puzzle={cards:{},order:[],links:[]};historyLab=[];bag=range(N);for(let i=N-1;i;i--){let j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+ $('answer').value='';$('home').hidden=true;$('lab').hidden=false;$('depth').textContent=d+' 层';render()
+}
+function back(){if(mode&&!replay&&historyLab.length&&!confirm('返回首页并清空本次进度？'))return;clearTimeout(timer);$('lab').hidden=true;$('home').hidden=false;drag=null;$('tip').hidden=$('ghost').hidden=true}
+function resetLab(){if(!historyLab.length||confirm('清空当前拼图？'))start(mode)}
+function checkpoint(){historyLab.push(structuredClone(puzzle))}
+function undo(){if(historyLab.length){puzzle=historyLab.pop();anchor=choice=null;render()}}
+function put(i,x){if(!x||puzzle.cards[i]||Object.values(puzzle.cards).includes(x))return;checkpoint();puzzle.cards[i]=x;if(mode==2)puzzle.order.push(x);choice=null;anchor=null;tone(500);render()}
+const live=()=>!mode||replay
+function step(delta){clearTimeout(timer);let before=steps[k];k=Math.max(0,Math.min(steps.length-1,k+delta));let f=steps[k];shake=f.x!=before.x&&f.x>0;if(delta>0)tone(f.a=='B'?330:530);render();if(replay)timer=setTimeout(k==steps.length-1?finish:()=>step(1),k==steps.length-1?550:300)}
+function fit(){board.style.width=view.clientWidth*zoom+'px';board.style.height=view.clientHeight*zoom+'px'}
+function scaleBy(f){zoom=Math.max(1,Math.min(3.5,zoom*f));fit()}
+window.onresize=fit;view.onwheel=e=>{if(e.ctrlKey||e.altKey){e.preventDefault();scaleBy(e.deltaY>0?.85:1.18)}}
+
+function render(){
+ $('tip').hidden=true;
+ const f=steps[k],demo=live(),manual=!demo&&d<4, cards=demo?f.seen:puzzle.cards,leaf=2**(d-1),compact=d==4;
+ $('title').textContent=replay?'通关回放':names[mode];$('student').hidden=demo;$('teacher').hidden=!demo;
+ $('side').textContent=demo?'调用栈':'函数积木';rack.className=demo?'live':'';
+ rack.innerHTML=demo?f.stack.slice().reverse().map((x,i)=>'<div class="stack '+(!i?'top':'')+'">dfs('+x+')</div>').join(''):bag.filter(x=>!Object.values(cards).includes(x)).map(x=>'<button data-piece="'+x+'" class="tile '+(choice==x?'on':'')+'">dfs('+x+')</button>').join('')||'<b>积木已放完</b>'
+ $('tools').innerHTML=manual?['调用 →','← 返回'].map((v,i)=>'<button onclick="selectTool('+i+')" style="color:'+[red,green][i]+'" class="'+(tool===i?'on':'')+'">'+v+'</button>').join(''):''
+ $('note').textContent=demo?'栈顶在上 · 返回时出栈':manual?'第一个叶子需连终止区，其余自动连接。点击已画的线可删除。':'四层自动连线'
+ $('status').textContent=demo?f.label:tool!==''?(anchor?'请选择同色空心端口':tool?'从子函数左下方绿色实心端口连到父函数下一行':'从调用行的红色实心端口连到子函数入口'):(choice?'点击目标卡槽放入 dfs('+choice+')':(mode==2?'按函数进入顺序放置':'拖动或点选积木，放入卡槽')+'　·　'+Object.keys(cards).length+' / '+N)
+ $('undo').disabled=!historyLab.length;$('out').textContent=f.out.join('  ')||'—';$('out').scrollLeft=9999;$('progress').textContent=k+' / '+(steps.length-1);$('prev').disabled=!k;$('next').disabled=k==steps.length-1;$('skip').hidden=!replay
+ let nodes='',dots='',wires='',cw=compact?209:207,ch=compact?125:168,gap=compact?139:187,pitch=compact?322:339;
+ H=gap*leaf;W=40+pitch*(d-1)+cw+262;board.setAttribute('viewBox','0 0 '+W+' '+H);ports={};edges=[];auto=[]
+ function port(id,x,y,color,src,active){
+ ports[id]={x,y,color,src,active}
+ if(!active)return
+ let c=color?green:red
+ dots+='<g class="port '+(anchor==id?'focus':'')+'" data-id="'+id+'"><circle cx="'+x+'" cy="'+y+'" r="7" stroke="'+c+'" stroke-width="3" fill="'+(src?c:'#09172a')+'"/><rect x="'+(x-10)+'" y="'+(y-10)+'" width="20" height="20" fill="transparent"/><title>'+(src?'起点':'终点')+'</title></g>'
+ }
+ for(let i of range(N)){
+ let l=Math.floor(Math.log2(i)),X=20+l*pitch,Y=(i-2**l+.5)*H/2**l-ch/2,x=cards[i]
+ if(!x){if(!demo&&(i==1||cards[i>>1]))nodes+=group(X,Y,'<g class="slot" data-slot="'+i+'"><g stroke-dasharray="9 7">'+rect(0,0,cw,ch,14,'#091b2f','#6b9fc6',2)+'</g>'+txt(cw/2,ch/2+9,'＋','text-anchor="middle" style="fill:#74a9cd;font-size:32px"')+'</g>');continue}
+ let cur=demo&&i==f.x,done=demo&&!f.stack.includes(i),active=manual&&(i<leaf||i==leaf),base=compact?49:63,dy=compact?23:30
+ let s=rect(0,4,cw,ch,15,'#030e1e','#26577b',2)+rect(0,0,cw,ch,15,cur?'#78501b':'url(#steel)',cur?gold:'#539ad0',2)+rect(6,compact?32:40,cw-12,ch-(compact?38:46),10,'#081a30','#345275')
+ let label=cur&&f.a=='I'?x+' ≥ '+(N+1)+' ? 否':'dfs('+x+')'
+ s+=txt(cw/2,compact?23:28,label,'text-anchor="middle" '+(cur?'class="now"':''))+rect(13,14,7,7,4,gold)+rect(cw-20,14,7,7,4,gold)
+ port(i+'I',X,Y+20,0,false,manual&&i>1);port(i+'E',X,Y+ch-22,1,true,manual&&i>1)
+ op.forEach((a,j)=>{
+ let y=base+dy*j,now=cur&&f.lines[i]==a&&f.a!='I',past=demo&&(done||j<op.indexOf(f.lines[i]))
+ if(now)s+=rect(10,y-17,cw-20,dy-1,5,'#593e15')
+ s+=txt(23,y,code(x,a),'class="'+(now?'now':past?'past':'code')+'" style="font-size:'+(compact?20:21)+'px"')
+ if(a=='L'||a=='R')port(i+a,X+cw,Y+y-6-(a=='R'?8:0),0,true,active)
+ if(j>=2)port(i+'b'+a,X+cw,Y+y-6+(a=='R'?13:0),1,false,active)
+ })
+ nodes+='<g data-card="'+x+'" opacity="'+(done?.82:1)+'">'+group(X,Y,'<g class="'+(cur&&shake?'shake':'')+'">'+s+'</g>')+'</g>'
+ }
+ let tx=W-183,ty=manual?gap/2-82:H/2-82,ending=demo&&f.x>N
+ nodes+=rect(tx-2,manual?ty:26,4,manual?H-ty-24:H-50,2,'#39678c');nodes+=group(tx,ty,rect(0,0,166,164,16,'#112137',ending?gold:'#698cb0',3)+txt(83,36,'终止区','text-anchor="middle" class="now"')+txt(83,81,(ending?f.x:'x')+' ≥ '+(N+1),'text-anchor="middle" class="'+(ending&&f.a=='I'?'now':'')+'"')+txt(83,124,'return;','text-anchor="middle" class="'+(ending&&f.a=='E'?'now':'code')+'"'))
+ for(let i=N+1;i<=2*N+1;i++){
+ let t=(i%2)*78;let edgeY=(Math.floor(i/2)-leaf+.5)*gap-ch/2+(compact?49:63)+(1+i%2)*(compact?23:30)-6;let fixed=manual&&i<=N+2;port(i+'I',tx,fixed?ty+19+t:edgeY-9,0,false,manual&&i<=N+2&&!!cards[leaf]);port(i+'E',tx,fixed?ty+50+t:edgeY+6,1,true,manual&&i<=N+2&&!!cards[leaf])
+ if(fixed&&cards[leaf])nodes+=txt(tx+14,ty+20+t,i%2?'右':'左','style="font-size:13px"');else if(!fixed&&cards[i>>1])nodes+=rect(tx-3,edgeY-9,6,20,3,'#599cba')
+ }
+ for(let i=2;i<=2*N+1;i++){
+ let p=i>>1,a=i%2?'R':'L';if(!cards[p]||(i<=N&&!cards[i]))continue
+ let pair=[p+a+'>'+i+'I',i+'E>'+p+following(a)]
+ if(manual&&(i<=N||p==leaf))edges.push(...pair);else auto.push(...pair)
+ }
+ let lines=demo?f.links:[...auto,...puzzle.links]
+ for(let link of lines){
+ let [a,b]=link.split('>'),r=ports[a],z=ports[b.replace(/([RE])$/,'b$1')];if(!r||!z)continue
+ let i=r.color,c=i?green:red,hot=demo&&(f.wire==link||f.a=='I'&&b==f.x+'I'),clickable=!demo&&puzzle.links.includes(link)
+ let sign=i?-1:1,dx=Math.max(36,Math.abs(r.x-z.x)*.46),end=z.x-sign*(z.active?10:2)
+ let path='M'+r.x+' '+r.y+' C'+(r.x+sign*dx)+' '+r.y+' '+(end-sign*dx)+' '+z.y+' '+end+' '+z.y
+ wires+='<path d="'+path+'" stroke="'+c+'" opacity="'+(hot?1:demo?.54:clickable?.98:.52)+'" stroke-width="'+(hot?5:compact?2:3)+'" fill="none" marker-end="url(#m'+i+')"/>'
+ if(clickable)wires+='<path data-wire="'+link+'" class="wire" d="'+path+'" stroke="transparent" stroke-width="13" fill="none"/>'
+ }
+ board.innerHTML=defs+wires+nodes+dots;fit();shake=false
+}
+function selectTool(i){tool=tool===i?'':i;choice=anchor=null;render()}
+function connect(id){
+ let p=ports[id];if(!p?.active)return
+ if(p.src){anchor=id;tool=p.color;choice=null;render();return}
+ if(!anchor||p.color!==tool)return
+ let link=anchor+'>'+id.replace('b','')
+ if(!puzzle.links.includes(link)){checkpoint();puzzle.links.push(link);tone(650)}
+ anchor=null;render()
+}
+function hideDrag(){drag=null;$('ghost').hidden=$('tip').hidden=true;$('preview')?.remove()}
+document.onpointerdown=e=>{
+ if(live()||$('lab').hidden||$('popup').open||e.button)return
+ let a=e.target.closest('[data-piece],[data-slot],[data-id],[data-wire]')
+ if(!a)return;e.preventDefault();hideDrag()
+ let {piece,slot,id,wire}=a.dataset
+ if(piece){choice=+piece;anchor=null;tool='';drag={piece:+piece,x:e.clientX,y:e.clientY};render()}
+ else if(slot)put(+slot,choice)
+ else if(id){if(ports[id].src)drag={id};connect(id)}
+ else if(wire){checkpoint();puzzle.links=puzzle.links.filter(v=>v!=wire);render()}
+}
+document.onpointermove=e=>{
+ let x=e.clientX,y=e.clientY,t=$('tip');t.hidden=true
+ if(drag?.piece&&Math.hypot(x-drag.x,y-drag.y)>5){let g=$('ghost');g.hidden=false;g.textContent='dfs('+drag.piece+')';g.style.left=x+'px';g.style.top=y+'px'}
+ else if(drag?.id){let p=ports[drag.id],q=new DOMPoint(x,y).matrixTransform(board.getScreenCTM().inverse());$('preview')?.remove();board.insertAdjacentHTML('beforeend','<line id="preview" x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" pointer-events="none" stroke="'+(tool?green:red)+'" stroke-width="3"/>')}
+ else if(!drag&&$('lab').hidden==false){let a=e.target.closest('[data-piece],[data-card]');if(a){let n=+(a.dataset.piece||a.dataset.card);t.textContent='x = '+n+'\ncout << x;    → '+n+'\ndfs(2*x);     → dfs('+n*2+')\ndfs(2*x+1);   → dfs('+(n*2+1)+')';t.style.left=Math.min(x+15,innerWidth-290)+'px';t.style.top=Math.min(y+18,innerHeight-150)+'px';t.hidden=false}}
+}
+document.onpointerup=e=>{let a=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-slot],[data-id]')?.dataset;if(drag?.piece&&a?.slot)put(+a.slot,drag.piece);else if(drag?.id&&a?.id&&!ports[a.id].src)connect(a.id);hideDrag()}
+document.onpointercancel=hideDrag
+
+function modal(title,body,btns){
+ let p=$('popup');p.innerHTML='<h2>'+title+'</h2>'+body+'<nav></nav>'
+ btns.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=label;if(i==btns.length-1)b.className='hot';b.onclick=()=>{p.close();fn?.()};p.querySelector('nav').append(b)})
+ if(!p.open)p.showModal()
+}
+function info(i){
+ modal(['二叉树结构','先序遍历','操作说明'][i],[ '<svg viewBox="0 0 640 550">'+tree(d)+'</svg>','<pre>const int n = '+d+';\nvoid dfs(int x) {\n    if (x >= (1 &lt;&lt; n)) return;\n    cout &lt;&lt; x &lt;&lt; " ";\n    dfs(2*x);\n    dfs(2*x+1);\n    return;\n}\n// 从 dfs(1) 开始</pre>',live()?'<p>按 ← / → 回退或逐句执行，空格前进。金色表示当前语句，灰蓝色表示已完成。左侧栈顶是当前函数。红线调用，绿线返回。按住 Ctrl 滚轮缩放。</p>':'<p>从 dfs(1) 开始。拖动积木，或点选后点击空槽。顺序挑战还会检查函数首次进入的顺序。用撤销修改。</p><p>从实心点拖到同色空心点，也可以依次点击。红线从调用行到子函数入口，绿线从子函数左下角回到父函数下一行。点击线可删除。</p><p>二、三层请把最上方叶子的两次调用分别连到终止区上、下两组端口并返回。其余叶子自动连线，四层全部自动。填好输出再提交。</p>'][i],[['知道了']])
+}
+function check(){
+ let bad=range(N).find(i=>puzzle.cards[i]!=i)
+ if(bad)return ['函数位置','检查第 '+(Math.floor(Math.log2(bad))+1)+' 层的卡片。',bad==1?'从 dfs(1) 开始。':'从 dfs('+(bad>>1)+') 的'+(bad%2?'右':'左')+'调用找出下一张卡片。']
+ let expected=steps.at(-1).out,entered=steps.filter(f=>f.a=='I'&&f.x<=N).map(f=>f.x)
+ if(mode==2){let j=entered.findIndex((v,i)=>puzzle.order[i]!=v);if(j>=0)return ['进入顺序','第 '+(j+1)+' 次放置出现分歧。','撤销到该步，按先根、再左、最后右的顺序放置。']}
+ let line=puzzle.links.find(v=>!edges.includes(v))||edges.find(v=>!puzzle.links.includes(v))
+ if(line){let x=parseInt(line),ret=line.includes('E>');return [ret?'返回位置':'调用关系','检查 dfs('+x+') 的'+(ret?'返回线':'调用线')+'。',ret?'返回后继续执行父函数中调用语句的下一行。':'左调用对应 2x，右调用对应 2x+1，越界时分别进入终止区上、下端口。']}
+ let v=$('answer').value.trim().split(/[\s,，]+/),j=expected.findIndex((x,i)=>!(/^\d+$/.test(v[i]))||+v[i]!=x)
+ if(j>=0||v.length!=N)return ['程序输出','请检查第 '+(j<0?N+1:j+1)+' 个数字。','进入有效节点时立即输出，触发终止条件时不输出。']
+}
+function submitLab(){
+ let err=check()
+ if(err){tone(170);let n=hints[err[1]]||0
+ function fail(){modal('任务失败','<p>'+(['请检查拼图和输出，再试一次。','需要检查'+err[0]+'。',err[1],err[2]][n])+'</p>',[...(n<3?[['获取提示',()=>{hints[err[1]]=++n;fail()}]]:[]),['继续修改']])}fail();return}
+ replay=true;k=0;zoom=1;step(1)
+}
+function finish(){
+ clearTimeout(timer);k=steps.length-1;render();tone(880)
+ modal('挑战成功！','<div id="rain"></div><p>你完成了 '+d+' 层二叉树的先序遍历。</p><pre style="white-space:pre-wrap">'+steps[k].out.join(' ')+'</pre>',[['返回首页',back],['再来一次',()=>start(mode)],...(d<4?[['挑战下一层',()=>{level(d+1);start(mode)}]]:[])])
+ $('rain').innerHTML=range(90).map(i=>'<i style="left:'+Math.random()*100+'%;background:'+[green,red,gold,blue][i%4]+';animation-delay:'+Math.random()+'s"></i>').join('')
+}
+document.onkeydown=e=>{
+ if($('lab').hidden||$('popup').open||e.repeat)return
+ if(live()&&['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();step(e.key=='ArrowLeft'?-1:1)}
+ else if(!live()&&e.ctrlKey&&e.key=='z'&&e.target!=$('answer'))undo()
+ else if(!live()&&e.target==$('answer')&&e.key=='Enter')submitLab()
+ else if(!live()&&e.key=='Escape'){hideDrag();choice=anchor=null;tool='';render()}
+}
+</script></html>

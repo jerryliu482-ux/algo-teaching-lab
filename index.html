@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>刘毅忱 · 算法互动教室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7ef;color:#103e35;font:16px/1.8 "Microsoft YaHei",sans-serif}main{max-width:1140px;margin:auto;padding:0 5%}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:18px}header{padding:24px 0;border-bottom:1px solid #b5c2b8}a{color:inherit;text-decoration:none}nav a{margin-left:22px}b{font-size:18px}section{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%;padding:58px 0}h1{font-size:clamp(42px,5vw,74px);letter-spacing:-.05em;line-height:1.2;margin:22px 0}p{color:#465f58;max-width:440px;margin:12px 0 24px}small,i{font: bold 14px monospace;color:#a64c25}button,.go{display:inline-block;background:#123f34;color:white;border:0;border-radius:40px;padding:11px 23px;font:inherit;cursor:pointer}button:hover,.go:hover{background:#a64c25}figure{margin:0;text-align:center;background:#e2ebdc;padding:26px;border-radius:22px}#board{display:grid;grid-template-columns:repeat(4,1fr);max-width:320px;margin:15px auto;background:#194d41;border:5px solid #194d41;gap:1px}#board button{border-radius:0;padding:0;aspect-ratio:1;font:clamp(32px,4vw,52px) Georgia;color:#174b40;background:#fff9e7}#board .dark{background:#a4c8ae}#board .hit{background:#f4ccb4;color:#a64c25;font-size:24px}#board button:hover{outline:3px solid #da7136;z-index:1}#clear{background:none;color:#174b40;text-decoration:underline;padding:0}h2{font-size:30px;margin:10px 0 22px}.item{border-top:1px solid #aabeb3;display:grid;grid-template-columns:6% 25% 1fr auto;align-items:center;gap:12px;padding:24px 0}.item:hover{color:#a64c25}.item strong{font-size:23px}.item span{color:#435e54}.item em{font:24px sans-serif}article{margin:56px 0 0;background:#123f34;color:#fff;padding:6%;border-radius:20px}article p{color:#e0eee6;max-width:760px}article b{color:#ffcf92}footer{padding:32px 0;font-size:14px}@media(max-width:730px){section{display:block;padding:32px 0}figure{margin-top:32px;padding:18px}.item{grid-template-columns:30px 1fr auto}.item span{grid-column:2/4}.item em{grid-area:1/3}nav a{margin-left:10px}header,footer{font-size:13px}b{font-size:16px}}
+</style><main><header><b>刘毅忱　/　AI 教研</b><nav><a href="#cases">互动作品</a><a href="#flow">教研流程</a></nav></header>
+<section><div><small>01　/　递归实验室</small><h1>递归结束后，<br>回到哪一步？</h1><p>从根节点出发，先访问自己，再依次访问左、右子树。试着预测下一个节点，再到实验室里还原每一次调用和返回。</p><a class="go" href="tree.html">进入递归实验室　↗</a></div>
+<figure><div class="line"><b>先序遍历</b><button id="clear">重新开始</button></div>
+<svg viewBox="0 0 360 232" style="width:100%" id="tree"><path d="M45 190L90 110L135 190M90 110L180 36L270 110L225 190M270 110L315 190" stroke="#729687" stroke-width="3" fill="none"/></svg>
+<div id="hint" aria-live="polite"></div><button id="next" style="margin-top:16px">下一步 →</button></figure></section>
+<h2 id="cases">互动作品</h2>
+<a class="item" href="tree.html"><i>01</i><strong>递归实验室</strong><span>观察调用栈，动手连接函数调用与返回箭头，再独立完成顺序挑战。</span><em>↗</em></a>
+<a class="item" href="maze.html"><i>02</i><strong>雪人迷宫</strong><span>在同一张地图上对比深度优先搜索与广度优先搜索的路径，再挑战错误程序。</span><em>↗</em></a>
+<a class="item" href="queen.html"><i>03</i><strong>N 皇后挑战</strong><span>从经典八皇后开始，遇到死路就回退。可调至四皇后体验直播入门版，最高挑战十皇后。</span><em>↗</em></a>
+<p>递归实验室与雪人迷宫建议使用电脑体验。</p>
+<article id="flow"><h2>我如何用 Codex 做教研</h2><b>从学生容易卡住的一步开始</b><p>学生能背出先序遍历的输出顺序，是否也知道递归结束后该回到哪里？我把这个问题拆成逐步演示、学生连线和独立预测，让学生的操作呈现他们对调用过程的理解。</p><b>把反复使用的教学要求写进 Skill</b><p>我从课堂需求出发，用 find-skills 寻找可复用的工具，把算法逐帧演示、交互操作和反馈规则整合进 C++ 教研 Skill，再用 Codex 开发课件。按我的制作经验，原先需要约两周的互动课件，现在约一天可完成，省去了单独制作动画的成本。</p><b>用错误解法检验测试数据</b><p>以查找目标值第一次出现的位置为例，如果数组里没有重复值，找到目标就立即返回的错误程序也能通过。借助 AI 寻找反例，再用 Testlib 构造数据，对比标答和错解的输出，检查测试点能否识别这类错误。</p></article><footer>刘毅忱　·　C++ 互动教研作品集<a href="#">回到顶部 ↑</a></footer></main>
+<script>
+const get=id=>document.getElementById(id),order=[1,2,4,5,3,6,7];let step=1;
+const links=get('tree').innerHTML;
+function show(){
+ get('tree').innerHTML=links+[[180,36],[90,110],[270,110],[45,190],[135,190],[225,190],[315,190]].map(([x,y],i)=>{
+ let k=order.indexOf(i+1),fill=k===step-1?'#a64c25':k<step?'#123f34':'#fffdf4';
+ return '<g transform="translate('+x+' '+y+')"><circle r="26" fill="'+fill+'"/><text text-anchor="middle" y="8" font-size="23" fill="'+(k<step?'white':'#123f34')+'">'+(i+1)+'</text></g>'
+ }).join('');
+ get('hint').textContent='输出　'+order.slice(0,step).join(' → ');
+ get('next').textContent=step===7?'再试一次':'下一步 →'
+}
+get('next').onclick=()=>{step=step%7+1;show()};get('clear').onclick=()=>{step=1;show()};show()
+</script></html>

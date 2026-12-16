@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N 皇后挑战 · 刘毅忱</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f3;color:#153a33;font:18px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}main{min-height:100svh;display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,90px);padding:32px}.panel{max-width:380px}h1{font-size:clamp(40px,5vw,72px);line-height:1.12;letter-spacing:-.06em;margin:0 0 22px}p{margin:12px 0}.progress{font:700 25px/1.4 Georgia,serif;color:#15735c;border-top:2px solid #b9d0c4;padding-top:18px}.status{min-height:3.1em;font-weight:bold}.actions{display:flex;gap:10px}button{font:inherit;cursor:pointer}button:focus-visible{outline:4px solid #de811b;outline-offset:2px;z-index:2}.actions button{border:1px solid #174d40;background:white;color:#174d40;border-radius:9px;padding:8px 16px}.actions button:first-child{background:#174d40;color:white}.actions button:disabled{opacity:.4;cursor:default}
+.board{width:min(49vw,76vh,590px);aspect-ratio:1;display:grid;grid-template:repeat(4,1fr)/repeat(4,1fr);border:7px solid #205345;border-radius:12px;overflow:hidden;box-shadow:0 12px 32px #163c301c}.cell{position:relative;border:0;border-radius:0;background:#e8f2df;color:#133d32;padding:0;display:grid;place-items:center}.dark{background:#9dc3aa}.cell:hover:not([aria-disabled=true]){box-shadow:inset 0 0 0 4px #297b60}.cell:focus-visible{outline-offset:-5px}.coord{position:absolute;left:7%;top:4%;font:600 clamp(12px,1.6vw,20px)/1.2 Georgia,serif}.piece{font:clamp(34px,min(7vw,11vh),96px)/1 "Segoe UI Symbol",serif}.blocked{background:repeating-linear-gradient(135deg,#eac6ae 0 8px,#f4d9c5 8px 12px);color:#774a39}.blocked .piece{font:300 clamp(24px,3.5vw,48px)/1 sans-serif}.queen{background:#235d49;color:#fff3c4}.legend{font-size:16px;color:#435d52;margin-top:14px;text-align:center}.game{flex:none}
+@media(max-width:720px){main{flex-direction:column;gap:14px;padding:20px 12px}.panel{max-width:100%;width:min(92vw,470px)}h1{font-size:38px;margin:0}.board{width:min(92vw,470px)}.piece{font-size:clamp(42px,13vw,68px)}.status{min-height:0}.progress{padding-top:6px}.panel p{margin:6px 0}}
+</style>
+<style>.board{grid-template:repeat(var(--n),1fr)/repeat(var(--n),1fr);container-type:inline-size}.piece{font-size:min(85px,calc(68cqw / var(--n)))}.blocked .piece{font-size:min(40px,calc(45cqw / var(--n)))}.coord{font-size:min(15px,calc(19cqw / var(--n)))}form{display:flex;align-items:center;gap:10px}input,form button{font:inherit;padding:6px;border:1px solid #174d40;border-radius:6px;background:white;color:inherit}a{color:#15735c;font-size:15px}.cell{min-width:0;min-height:0}.board{width:min(49vw,76vh,620px)}@media(max-width:720px){.board{width:min(92vw,470px)}} </style>
+<main><section class="panel"><a href="index.html">← 互动作品集</a><h1>N 皇后挑战</h1><form id="size"><label>N = <input id="num" type="number" min="1" max="10" step="1" required value="8"></label><button>应用</button><small>1–10</small></form><p id="rule"></p><p class="progress" id="count"></p><p class="status" id="status" role="status"></p><div class="actions"><button id="undo">悔棋一步</button><button id="reset">重新开始</button></div></section><section class="game"><div class="board" id="board" role="group" aria-label="棋盘"></div><div class="legend">点击空格落子　·　斜纹 × 表示受攻击</div></section></main>
+<script>
+const el=id=>document.getElementById(id),queens=[],cells=[];
+let n=8;
+const coord=i=>'ABCDEFGHIJ'[i%n]+(Math.floor(i/n)+1);
+function attacks(a,b){
+ const x=Math.abs(a%n-b%n),y=Math.abs(Math.floor(a/n)-Math.floor(b/n));
+ return !x||!y||x===y
+}
+function render(){
+ let free=0;
+ cells.forEach((cell,i)=>{
+ const placed=queens.includes(i),hit=queens.some(q=>attacks(q,i));
+ if(!hit)free++;
+ cell.className='cell '+((Math.floor(i/n)+i%n)%2?'dark ':'')+(placed?'queen':hit?'blocked':'');
+ cell.lastChild.textContent=placed?'♛':hit?'×':'';
+ cell.setAttribute('aria-disabled',String(hit));
+ cell.setAttribute('aria-label',coord(i)+(placed?' 已放皇后':hit?' 受攻击':' 可放皇后'));
+ });
+ el('count').textContent='已放皇后　'+queens.length+' / '+n;
+ el('status').textContent=queens.length===n?'挑战成功！所有皇后都互不攻击。':n===2||n===3?'这个规模无解。试着解释为什么每种摆法都会冲突。':!free?'无处落子。回退一步，换一列试试。':queens.length?'还有 '+free+' 个安全格。下一枚放在哪？':'试着每行放一枚皇后。';
+ el('undo').disabled=!queens.length
+}
+function setup(v){
+ if(!Number.isInteger(v)||v<1||v>10)return;
+ n=v;queens.length=cells.length=0;
+ const board=el('board');board.replaceChildren();board.style.setProperty('--n',n);
+ el('rule').textContent='在 '+n+' × '+n+' 棋盘上放置 '+n+' 枚皇后。同一行、同一列或同一条斜线最多只能有一枚。';
+ for(let i=0;i<n*n;i++){
+ const cell=document.createElement('button');
+ cell.innerHTML='<span class="coord">'+coord(i)+'</span><span class="piece"></span>';
+ cell.onclick=()=>{if(!queens.some(q=>attacks(q,i))){queens.push(i);render()}};
+ board.append(cell);cells.push(cell)
+ }
+ render()
+}
+el('size').onsubmit=e=>{e.preventDefault();setup(el('num').valueAsNumber)};
+el('undo').onclick=()=>{queens.pop();render()};
+el('reset').onclick=()=>{el('num').value=n;setup(n)};
+setup(8)
+</script></html>

@@ -1,0 +1,339 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>雪人迷宫 · 寻找雪地小屋</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 40% 30%,#15385a,transparent 65%),#091527;color:#f0f7ff;margin:0;font:16px "Microsoft YaHei",sans-serif;--mint:#72efd7;--yellow:#ffce70}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(#8ce5ff22 1px,transparent 1px) 0 0/28px 28px;z-index:-1}
+button{font:inherit;font-weight:600;color:#c3d9ef;background:#1a3450;border:1px solid #345778;border-radius:10px;padding:.56em 1em;cursor:pointer;white-space:nowrap}button:hover{border-color:var(--mint);color:white}button:disabled{opacity:.4;cursor:default}.on,.go{background:var(--mint);color:#082339!important;border-color:#9afff1;box-shadow:0 3px #247571}.go{min-width:120px}header,nav,footer,.row,.stat,.legend{display:flex;align-items:center;gap:10px}header,footer{justify-content:space-between;padding:12px 2.3vw;background:#09192ee8;border-block:1px solid #284462}h1,h2,p{margin:0}h1{font-size:23px;letter-spacing:1px}h2{font-size:19px}small,.muted{color:#a7c2db;font-size:14px}b{color:var(--mint)}strong{color:var(--yellow)}.shell{max-width:1900px;margin:auto;display:grid;grid-template-rows:auto 1fr auto;min-height:680px;height:100dvh}main{display:grid;grid-template-columns:minmax(166px,1fr) minmax(380px,2.65fr) minmax(365px,2.25fr);gap:1vw;padding:1vw 2vw;min-height:0}section{background:#102640;border:1px solid #335473;border-radius:18px;display:flex;flex-direction:column;min-height:0;overflow:hidden;box-shadow:0 9px 24px #0002}.head{padding:14px 16px;justify-content:space-between;background:#15304d;border-bottom:1px solid #2d4a69}.head b{font: bold 15px Consolas;color:#81e5ff}.stat{justify-content:space-around;padding:10px;background:#112e4c}.stat b{font-size:21px;margin-left:7px}.map{background:linear-gradient(#143655,#0b2037);cursor:pointer}.stage{flex:1;min-height:0;position:relative}.stage svg{position:absolute;width:100%;height:100%;user-select:none}.legend{justify-content:center;gap:1.25em;font-size:14px;color:#cbddf2;padding:9px}.legend i{display:inline-block;width:11px;height:11px;background:var(--c);border-radius:3px;margin-right:6px}
+#rack{padding:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;flex:1;min-height:0;background:#081a30;margin:12px 12px 0;border:1px solid #2b4966;border-radius:12px}.cell{position:relative;min-height:0;flex:0 1 43px;border-radius:6px;background:#224666;color:#e9f5ff;display:grid;place-items:center;font:bold clamp(14px,2.1vh,20px) Consolas}.cell.hi{background:var(--yellow);color:#252339}.cell.tail{box-shadow:inset 0 0 0 2px var(--mint)}.cap{padding:10px 5px;text-align:center;font-size:14px;color:#c3daee}#panel{padding:10px 0;flex:1;overflow:auto;min-height:0}#panel code{display:block;white-space:pre;font:clamp(13px,min(1.17vw,2.21vh),21px)/1.52 Consolas,monospace;color:#dcf0ff;padding-left:8px;border-left:3px solid transparent}code em{font:12px Consolas;display:inline-block;width:25px;color:#7e9fbf}code b{color:#78bcff}#panel .active{background:#564324;color:#ffdf95;border-color:var(--yellow)}.active b{color:#ffdf95}#desc{padding:13px 17px;line-height:1.6;color:#bdd6ea;border-top:1px solid #29476a;font-size:15px}#msg{line-height:1.6}#msg b{margin-right:12px}footer{min-height:76px}#dirs{padding:0 15px;display:grid;gap:7px}.intro{padding:14px 20px;line-height:1.7;color:#d9e8fd}.intro h2{margin-bottom:8px;color:#fff}.intro p{margin:9px 0}#arr{display:flex;flex-direction:column;justify-content:center;gap:8px}#arr button{display:flex;justify-content:space-between;align-items:center}#arr button span{font:18px Consolas}#panel .intro code{font-size:clamp(14px,1.34vw,22px);background:#091b31;padding:10px;border-radius:10px}#man{animation:pop .21s ease-out;transform-box:fill-box;transform-origin:center}@keyframes pop{from{transform:translateY(-5px)}to{transform:translateY(0)}}.logo{height:38px;width:38px}.logo svg{width:100%;height:100%}dialog{color:white;background:#102640;border:1px solid #4e8197;border-radius:18px;padding:26px;max-width:610px;line-height:1.7}dialog::backdrop{background:#020d1cd9}table{border-collapse:collapse;width:100%;text-align:center;margin:16px auto}td,th{border:1px solid #355472;padding:7px}dialog button{float:right;margin-top:14px}#steps{font:15px Consolas;color:#bcd5f2;white-space:nowrap}
+@media(max-width:1200px){main{padding:10px;gap:8px;grid-template-columns:155px minmax(320px,1fr) 365px}header,footer{padding:10px}button{padding:8px;font-size:14px}#rack{margin:6px;padding:6px;gap:2px}#msg{font-size:14px}.head{padding:10px}.intro{padding:12px}#desc{font-size:14px}h1{font-size:20px}}@media(max-width:900px){.shell{min-width:895px}}
+.intro{padding:10px 16px}.intro p{margin:5px 0}#panel .intro code{padding:7px 10px;line-height:1.4}.intro h2{margin-bottom:4px}@media(max-height:740px){.intro{font-size:14px}#panel .intro code{font-size:15px;padding:5px 8px}}
+.wave{animation:reveal .32s ease-out;transform-box:fill-box;transform-origin:center}@keyframes reveal{from{opacity:.15;transform:scale(.45)}to{opacity:1;transform:scale(1)}}
+#key{text-align:center;font-size:14px;color:#e2edff}#key span{white-space:nowrap;margin:0 8px}#key b{font-size:20px;vertical-align:-1px}#arrows[aria-pressed=true]{color:#73ffe2;border-color:#4db6a9}#arrows[hidden]{display:none}
+@keyframes arrive{from{opacity:.25;transform:scale(.68)}to{opacity:1;transform:scale(1)}}.pointer{animation:arrive .2s ease-out;transform-origin:center;transform-box:fill-box}
+@media(max-width:1050px){header nav{gap:4px}header button{padding:7px 6px}header h1{font-size:17px}}
+#power{margin:3px 10px 10px;padding:9px;background:#081c32;border-radius:10px;font-size:13px;line-height:1.55;text-align:center;color:#b9d3eb}#power .row{justify-content:space-between;font-size:14px;color:white}.meter{background:#2c4258;border-radius:6px;margin:6px 0;overflow:hidden}.meter div{height:7px;background:linear-gradient(90deg,#ffa74d,#ffe27b)}
+#story:not([hidden]){display:flex;align-items:center;gap:10px;background:#1b3956;margin:0 10px 8px;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.6;color:#e5efff}#story svg{flex:none;width:52px}#story b{font-size:16px}
+#flurry,#cheer{position:absolute;inset:0;pointer-events:none;overflow:hidden}#flurry i,#cheer i{position:absolute;top:-25px;font-style:normal;animation:flake 12s linear infinite;opacity:.37}#cheer i{animation:flake 1.85s ease-in both;opacity:1;font-size:22px}@keyframes flake{to{transform:translate(20px,105vh) rotate(300deg)}}
+.buddy{transform-box:fill-box;transform-origin:center bottom;animation:hop .28s ease-out}@keyframes hop{40%{transform:translateY(-6px) rotate(-5deg)}80%{transform:scale(1.07,.92)}}
+.enter{animation:arrive .25s ease-out}.leave{animation:slide .25s ease-out}@keyframes slide{from{transform:translateY(8px);opacity:.5}}
+#sound[aria-pressed=true]{color:var(--mint)}#rack .cell{font-size:clamp(13px,2vh,19px)}#desc{font-size:14px;padding:9px 14px}#panel code{line-height:1.4}
+@media(max-height:810px){#rack{gap:2px;margin:6px;padding:5px}#power{padding:5px}#story:not([hidden]){padding:5px 8px}#panel code{line-height:1.33;font-size:clamp(13px,2vh,16px)}.head{padding:10px 12px}}
+@media(max-width:1200px){header nav{gap:4px}header button{padding:7px;font-size:13px}header h1{font-size:18px}header{gap:4px}}
+@media(prefers-reduced-motion:reduce){#flurry,.buddy,#cheer{animation:none}#flurry,#cheer{display:none}}
+#debugBtn{font-size:14px;padding:5px 10px;color:#ffda89;border-color:#a47a3e}
+#debug{width:min(940px,95vw);max-width:none;padding:20px;background:linear-gradient(140deg,#102940,#09192d);max-height:95vh}#debug button{float:none;margin:0;padding:6px 12px;font-size:15px}#debug .row{justify-content:space-between}#debugGrid{display:grid;grid-template-columns:40% 1fr;gap:22px;margin:16px 0}#debug svg{width:100%;max-height:51vh}#debug pre{color:#c8e5fa;font:16px/1.5 Consolas,monospace;background:#051326;border-radius:10px;padding:12px;margin:7px 0;overflow:auto}#debug mark{background:#663042;color:#ffd7d1}#debug .fixed{background:#105449;color:#a6ffe2}#debug .chips{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}#debug .chips span{padding:3px 7px;background:#265071;border-radius:6px;font:16px Consolas}#debug .chips .twice{background:#bf384c}#debug .choices{display:grid;gap:6px;margin:8px 0}#debug .choices button{text-align:left;white-space:normal}#debug .wrong{border-color:#ff7474;color:#ffb1b1}#debug p{line-height:1.5}#debug .explain{color:#ffdb91;min-height:48px}#debug .demofoot{border-top:1px solid #36506c;padding-top:14px}
+</style>
+<div class="shell"><header><div class="row"><div class="logo"></div><h1>雪人迷宫</h1></div><nav id="tabs"><button onclick="switchTo(0)">方向数组</button><button onclick="switchTo(1)">深搜 DFS</button><button onclick="switchTo(2)">广搜 BFS</button></nav><nav><button id="arrows" hidden aria-pressed="true" onclick="flipArrows()">方向箭头 · 开</button><button id="order" onclick="change()">向下优先</button><button onclick="compare()">对比结果</button><button id="sound" onclick="soundSwitch()" aria-pressed="false">音效 · 关</button><button title="全屏" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button></nav></header>
+<main><section><div class="row head"><h2 id="side"></h2><b id="num"></b></div><div id="rack"></div><div class="cap" id="cap"></div><div id="power" hidden></div></section>
+<section class="map" onclick="next()" title="点击迷宫前进一步"><div class="stat" id="stat"></div><div class="stage"><div id="flurry"></div><svg viewBox="0 0 566 568" id="maze"></svg><div id="cheer"></div></div><div id="key" hidden></div><div class="legend" id="legend"></div></section>
+<section><div class="row head"><h2 id="algo"></h2><button id="debugBtn" onclick="challenge(mode==2?1:0)">⚙ 错误程序挑战</button></div><div id="panel"></div><div id="story" hidden></div><div id="desc"></div></section></main>
+<footer><div id="msg"></div><nav><span id="steps"></span><button onclick="reset()">重置</button><button id="prev" onclick="back()">上一步</button><button id="play" onclick="toggle()">自动播放</button><button id="next" class="go" onclick="next()">下一步</button></nav></footer></div>
+<dialog id="debug"></dialog><dialog id="result"></dialog>
+<script>
+const $=s=>document.getElementById(s), map=["##########","#..#...#.#","#..#...#.#","#....##..#","#.###....#","#...#....#","#.#...#..#","#.###.##.#","###......#","##########"],dir=[[1,0,'下','↓'],[0,1,'右','→'],[-1,0,'上','↑'],[0,-1,'左','←']],xy=u=>'('+Math.floor(u/10)+', '+u%10+')',ids=[0,1,2,3]
+const snow='<g id="man"><ellipse cy="20" rx="17" ry="4" fill="#14294d44"/><ellipse cy="10" rx="15" ry="12" fill="white" stroke="#547dab"/><circle cy="-7" r="12" fill="#fff" stroke="#547dab"/><path d="M-12 -11Q-11 -27 1 -24L12 -14V-11Z" fill="#195598"/><circle cx="2" cy="-24" r="3.5" fill="white"/><rect x="-14" y="-15" width="28" height="5" rx="2" fill="#3176bb"/><path d="M-12 2Q0 7 12 2M6 4L10 14" stroke="#fd5646" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-5" cy="-7" r="1.7"/><circle cx="4" cy="-7" r="1.7"/><path d="M-1 -5L10 -3L0 -1" fill="#f08010"/><circle cy="11" r="1.8"/><circle cy="16" r="1.8"/></g>'
+document.querySelector('.logo').innerHTML='<svg viewBox="-27 -29 54 54">'+snow+'</svg>'
+let mode=0,right=false,at=[0,0,0],runs,timer
+const dirs=()=>right?[dir[1],dir[0],dir[3],dir[2]]:dir
+function search(bfs,start=11,end=88,grid=map){
+ let frames=[],seen=new Set(),path=[],box=[],parent={},cur=start
+ const save=(line,name,comment,target=null)=>frames.push({line,name,comment,target,cur,box:[...box],path:[...path],seen:[...seen]})
+ const valid=v=>grid[Math.floor(v/10)]?.[v%10]=='.'&&!seen.has(v)
+ function dfs(u){
+ cur=u;path.push(u);box.push(u);seen.add(u)
+ save(4,'入栈','走到 '+xy(u)+'，标记已访问。')
+ if(u==end){save(5,'到达出口','路径共 '+(path.length-1)+' 步。此刻暂停，保留成功调用链。');return true}
+ for(let [a,b,t] of dirs()){
+ let v=u+10*a+b
+ if(valid(v)){
+ if(dfs(v))return true
+ cur=u;save(9,'回溯','从 '+xy(v)+' 返回 '+xy(u)+'，继续试下一个方向。',v)
+ }}
+ save(11,'死路','没有可走的邻格，返回 false。下一步弹出 '+xy(u)+'。')
+ box.pop();path.pop();return false
+ }
+ function route(u){let r=[];while(u!=null){r.unshift(u);u=parent[u]}return r}
+ if(!bfs){if(!dfs(start))save(11,'无路可走','所有分支已搜索完毕。')}
+ else{
+ const dist={[start]:0}
+ seen.add(start);box.push(start)
+ function layer(k){
+ const found=seen.has(end)
+ path=found?route(end):[]
+ save(found?16:k?12:4,found?'到达出口':k?'第 '+k+' 层':'起点 · 第 0 层',found?'出口标记为 '+k+'，最短路共 '+k+' 步。':k?'同时点亮 '+box.length+' 格，它们距起点都是 '+k+' 步。':'从红色起点出发，哪些格子走一步就能到？')
+ Object.assign(frames.at(-1),{dist:{...dist},k})
+ }
+ layer(0)
+ for(let k=1;box.length&&!seen.has(end);k++){
+ const n=box.length
+ for(let j=0;j<n;j++){
+ cur=box.shift()
+ for(let [a,b] of dirs()){
+ let v=cur+a*10+b;if(!valid(v))continue
+ seen.add(v);dist[v]=k;parent[v]=cur;box.push(v)
+ }}
+ if(box.length)layer(k)
+ else {save(17,'无路可走','队列已空，出口不可达。');Object.assign(frames.at(-1),{dist:{...dist},k:k-1})}
+ }
+ }
+ return frames
+}
+function code(){
+ let ds=dirs(),arr=[0,1].map(j=>'int d'+('xy'[j])+'[] = {'+ds.map(a=>a[j]).join(', ')+'};')
+ return [...arr,...(mode==1?[
+ 'bool dfs(int x, int y) {',
+ '  vis[x][y] = true;',
+ '  if (goal(x,y)) return true;',
+ '  for (int i=0; i<4; ++i) {',
+ '    int a=x+dx[i], b=y+dy[i];',
+ '    if (!ok(a,b)) continue;',
+ '    if (dfs(a,b)) return true;',
+ '  }',
+ '  return false;',
+ '}'
+ ]:[
+ 'queue<pair<int,int>> q;',
+ 'd[1][1]=0; q.push({1,1});',
+ 'while (!q.empty()) {',
+ '  int n = q.size();',
+ '  while (n--) {',
+ '    auto [x,y]=q.front(); q.pop();',
+ '    for (int i=0; i<4; ++i) {',
+ '      int a=x+dx[i], b=y+dy[i];',
+ '      if (!ok(a,b)) continue;',
+ '      d[a][b] = d[x][y]+1;',
+ '      q.push({a,b});',
+ '    }',
+ '  }',
+ '  if (d[8][8]>=0) break;',
+ '}'
+ ])]
+}
+function rebuild(){runs=[null,search(false),search(true)]}
+const loc=u=>[60+u%10*52,60+Math.floor(u/10)*52]
+let showArrows=true
+function flipArrows(){
+ showArrows=!showArrows
+ $('arrows').setAttribute('aria-pressed',showArrows)
+ $('arrows').textContent='方向箭头 · '+(showArrows?'开':'关')
+ draw(runs[mode][at[mode]])
+}
+function directionLayer(f){
+ let s='',seen=new Set(f.seen)
+ // BFS 共用扩展前的访问快照，多个起点可以同时指向同一个目标。
+ for(let u of mode==1?[f.cur]:f.box){
+  let picked=false
+  for(let [a,b,t] of dirs()){
+   let row=Math.floor(u/10)+a,col=u%10+b,v=row*10+col
+   let reason=map[row]?.[col]===undefined?'越界':map[row][col]=='#'?'墙壁':seen.has(v)?'已访问':''
+   let kind=reason?'blocked':mode==1&&!picked?'next':'open'
+   if(!reason)picked=true
+   let color={blocked:'#ff4854',open:'#17e497',next:'#ffcc19'}[kind]
+   let [x,y]=loc(u),angle=Math.atan2(a,b)*180/Math.PI
+   let label=xy(u)+' 向'+t+' '+xy(v)+' · '+(reason||(kind=='next'?'下一步':'可走'))
+   s+='<g transform="translate('+(x+b*28)+' '+(y+a*28)+') rotate('+angle+')" data-from="'+u+'" data-to="'+v+'" data-kind="'+kind+'"><title>'+label+'</title><g class="pointer"><path fill="'+color+'" stroke="#0b2037" stroke-width="1.8" stroke-linejoin="round" d="M-8 -3 H-1 V-8 L9 0 -1 8 V3 H-8Z"/></g></g>'
+  }
+ }
+ return s
+}
+const hut='<g stroke-linejoin="round"><rect x="-16" y="-3" width="32" height="21" rx="2" fill="#a45733" stroke="#5b3545" stroke-width="2"/><path d="M-18 17V-4L0 -18 18 -4V17" fill="#aa5836"/><path d="M9 -11V-19H14V-5" fill="#693a31"/><path d="M-20 -2L0 -19 20 -2" stroke="#623534" stroke-width="8" fill="none"/><path d="M-22 -5L0 -22 22 -5" stroke="#fff" stroke-width="5" fill="none"/><rect x="-12" y="1" width="10" height="10" fill="#ffeb84"/><path d="M-7 0V11M-12 6H-2" stroke="#874529"/><rect x="4" width="10" height="18" fill="#513846"/><circle cx="11" cy="10" r="1.6" fill="gold"/><path d="M-21 19H21" stroke="white" stroke-width="4"/></g>'
+function hero(blue,face){
+ let body=snow.replace('id="man"','class="buddy"').replace('#fd5646',blue?'#1976ff':'#ee3847').replace('#195598',blue?'#195598':'#ac2741').replace('#3176bb',blue?'#3176bb':'#eb4a53')
+ let happy=face=='home'||face=='turn',oops=face=='stuck'
+ let mouth=oops?'<ellipse cx="0" cy="-1" rx="2" ry="2.6" fill="#361f36"/>':'<path d="M-4 -2 Q0 '+(happy?4:1)+' 4 -2" stroke="#192943" stroke-width="1.5" fill="none"/>'
+ if(happy)body=body.replace(/<circle cx="-5".*?fill="#f08010"\/>/,'<path d="M-8 -6q3 -5 6 0 M2 -6q3 -5 6 0" stroke="#163155" stroke-width="1.7" fill="none"/><path d="M-1 -5L10 -3L0 -1" fill="#f08010"/>')
+ return body.slice(0,-4)+mouth+(oops?'<path d="M12 -13 Q20 -3 12 -3 Q6 -3 12 -13" fill="#369cfc" stroke="#fff"/>':'')+'</g>'
+}
+let audible=false,audioCtx,previous=-1,prevMode=-1
+function ping(freq,delay=0){
+ if(!audible||!window.AudioContext)return
+ audioCtx??=new AudioContext()
+ if(audioCtx.state=='suspended')audioCtx.resume()
+ let t=audioCtx.currentTime+delay,o=audioCtx.createOscillator(),g=audioCtx.createGain()
+ o.frequency.value=freq;o.connect(g);g.connect(audioCtx.destination)
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.042,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.19);o.start(t);o.stop(t+.2)
+}
+function soundSwitch(){
+ audible=!audible;$('sound').textContent=audible?'音效 · 开':'音效 · 关';$('sound').setAttribute('aria-pressed',audible)
+ if(audible)ping(660);else audioCtx?.suspend()
+}
+function mood(f){
+ if(f.name=='到达出口')return 'home'
+ if(f.name=='死路')return 'stuck'
+ if(f.name=='回溯')return 'turn'
+ if(mode==1&&dirs().filter(([a,b])=>{let v=f.cur+a*10+b;return map[Math.floor(v/10)]?.[v%10]=='.'&&!f.seen.includes(v)}).length>1)return 'fork'
+ return 'walk'
+}
+let phrases=new Map()
+function say(lines,key){
+ if(!phrases.has(key))phrases.set(key,lines[Math.floor(Math.random()*lines.length)])
+ return phrases.get(key)
+}
+function story(f,i){
+ const bfs=mode==2,face=mood(f),win=face=='home',heroName=bfs?'小广':'小倔',forward=mode==prevMode&&i==previous+1
+ previous=i;prevMode=mode
+ $('cheer').replaceChildren()
+ $('story').hidden=$('power').hidden=!mode
+ document.querySelector('.logo').innerHTML='<svg viewBox="-27 -29 54 54">'+hero(bfs,face)+'</svg>'
+ if(!mode)return
+ let key=right+'-'+mode+'-'+i,used=f.seen.length,left=50-used
+ let returns=runs[mode].slice(0,i+1).filter(a=>a.name=='回溯').length
+ let words=win?'找到小屋了！走了 '+(f.path.length-1)+' 步，消耗 '+used+' 点能量。':
+ f.cur==88&&!bfs?'到门口啦！再检查一下出口条件。':!i?(bfs?'大家排好队！我们一层一层找回家的路。':'不撞南墙不回头！沿着这条路去找小屋吧。'):
+ bfs?(f.box.length>1?say(['我们走的方向不同，到起点的距离一样！','同一层的小伙伴，下一轮一起出发！','排好队，走过的格子不用再排一次。'],key):'别急，先把这一层的邻居都找出来。'):
+ face=='stuck'?say(['哎呀，没路了！栈里谁在我下面？','撞墙啦！还好我记住了来时的路。','四个方向都走不通，下一步退到哪儿？'],key):
+ face=='turn'?say(['顺着脚印回来了，换条路试试！','栈顶变了！我又回到上一个路口啦。'],key):
+ face=='fork'?'有岔路！先按方向数组试哪一边？':say(['脚印留下来，回头就不会绕圈了。','再往前走一格，小屋一定就在附近！','我的坐标已经放进栈里了。'],key)
+ $('story').innerHTML='<svg viewBox="-31 -32 65 62">'+hero(bfs,face)+'</svg><div><b>'+heroName+'</b>　'+(face=='stuck'?'？！':face=='fork'?'？':win?'★ 宝箱已开启':'')+'<div>'+words+'</div></div>'
+ $('power').innerHTML='<div class="row"><strong>⚡ 能量</strong><span>'+left+' / 50</span></div><div class="meter"><div style="width:'+left*2+'%"></div></div><div>每发现一格消耗 1 点</div><div>'+(bfs?'当前距离 '+f.k+' 步':'已回溯 '+returns+' 次')+'</div>'
+ if(forward){
+ if(win){[523,659,784,1047].forEach((n,j)=>ping(n,j*.12))
+ $('cheer').innerHTML=Array.from({length:54},(_,j)=>'<i style="left:'+Math.random()*100+'%;color:'+['#ffe385','#71f2dd','#ff856d','#fff'][j%4]+';animation-delay:'+Math.random()*.45+'s">'+(j%3?'✦':'❄')+'</i>').join('')}
+ else if(face=='turn'){ping(440);ping(294,.08)}
+ else ping(face=='stuck'?220:bfs?600:500)
+ }
+}
+$('flurry').innerHTML=Array.from({length:24},(_,j)=>'<i style="left:'+Math.random()*100+'%;animation-duration:'+(7+Math.random()*11)+'s;animation-delay:-'+Math.random()*16+'s">'+(j%4?'•':'❄')+'</i>').join('')
+
+function draw(f){
+ let s='<defs><linearGradient id="ice" x2="0" y2="1"><stop stop-color="#508ed5"/><stop offset="1" stop-color="#24538e"/></linearGradient></defs>'
+ for(let i=0;i<10;i++)s+='<g fill="#9cbfdb" font-family="Consolas" font-size="16" text-anchor="middle"><text x="'+(60+i*52)+'" y="24">'+i+'</text><text x="19" y="'+(66+i*52)+'">'+i+'</text></g>'
+ for(let i=0;i<100;i++){
+ let [x,y]=loc(i),wall=map[Math.floor(i/10)][i%10]=='#',c=wall?'url(#ice)':f.seen.includes(i)?'#9aafc6':'#e9f5ff'
+ if(f.path.includes(i))c='#77ead0'
+ if(mode==2&&i in f.dist)c=i==11?'#ef5465':f.box.includes(i)?'#ffce70':'#b7ddfb'
+ if(i==88)c='#f0505c'
+ s+='<g transform="translate('+x+' '+y+')"><rect x="-25.5" y="-25.5" width="51" height="51" rx="4" fill="'+c+'"/>'
+ if(wall)s+='<path d="M-19 -22H19" stroke="#88bfff" stroke-opacity=".5" stroke-width="2"/>'
+ if(mode==2&&i in f.dist){
+ s+='<text data-cell="'+i+'" class="'+(f.box.includes(i)?'wave':'')+'" text-anchor="middle" y="9" font-family="Consolas" font-weight="bold" font-size="27" fill="'+(i==11||i==88?'white':'#0c3050')+'">'+f.dist[i]+'</text>'
+ if(i==88||i==11)s+='<text x="-22" y="-12" font-size="11" fill="white">'+(i==88?'终':'起')+'</text>'
+ }else if(i==88)s+=hut
+ if(mode==1&&f.seen.includes(i)&&i!=11&&i!=88&&i!=f.cur)s+='<g fill="'+(f.path.includes(i)?'#17756a':'#5b7087')+'"><ellipse cx="-6" cy="-5" rx="4" ry="7" transform="rotate(-18)"/><ellipse cx="6" cy="5" rx="4" ry="7" transform="rotate(18)"/></g>'
+ if(i==11&&mode!=2)s+='<text text-anchor="middle" y="6" fill="#105450" font-weight="bold">起</text>'
+ if(i==f.target)s+='<rect x="-23" y="-23" width="46" height="46" rx="6" fill="none" stroke="#e88018" stroke-width="4"/>'
+ s+='</g>'
+ }
+
+ if(!mode)dirs().forEach(([a,b,t,z],j)=>{let [x,y]=loc(55+a*10+b);s+='<rect x="'+(x-24)+'" y="'+(y-24)+'" width="48" height="48" rx="5" fill="'+(j==at[0]?'#ffcc55':map[5+a][5+b]=='#'?'#3370b0':'#163454')+'"/><text x="'+x+'" y="'+(y+9)+'" font-size="30" fill="'+(j==at[0]?'#102640':'#aedaff')+'" text-anchor="middle">'+z+'</text>'})
+ if(mode!=2&&f.cur!=88)s+='<g transform="translate('+loc(f.cur).join(' ')+') scale(.84)">'+hero(false,mood(f))+'</g>'
+ if(mode==1&&['fork','stuck'].includes(mood(f)))s+='<g transform="translate('+loc(f.cur).join(' ')+')"><circle cx="18" cy="-17" r="9" fill="#10233a"/><text x="18" y="-11" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffe05a">'+(mood(f)=='fork'?'?':'!')+'</text></g>'
+ if(f.name=='到达出口')s+='<g transform="translate(507 510)"><path d="M-15 0V-10Q0 -23 15 -10V0" fill="#a65c27" stroke="#ffce62" stroke-width="3"/><rect x="-15" y="-2" width="30" height="17" rx="3" fill="#934017" stroke="#ffd269" stroke-width="3"/><path d="M0 -2V15" stroke="#ffcd47" stroke-width="5"/><text text-anchor="middle" y="-6" fill="#fff57a" font-size="25">✦</text></g>'
+ $('arrows').hidden=!mode
+ let showing=mode&&showArrows&&at[mode]<runs[mode].length-1&&!(mode==1&&f.cur==88)
+ $('key').hidden=!showing
+ if(showing){
+  s+=directionLayer(f)
+  $('key').innerHTML='<span><b style="color:#17e497">➜</b> 可走</span><span><b style="color:#ff6975">➜</b> 墙或已访问</span>'+(mode==1?'<span><b style="color:#ffcf28">➜</b> 下一步</span>':'')
+ }
+ $('maze').innerHTML=s
+}
+function render(){
+ let outgoing=mode==2&&prevMode==2&&at[2]===previous+1?Array.from($('rack').children).map(el=>({text:el.textContent,rect:el.getBoundingClientRect()})):[]
+ let i=at[mode],dfs=mode==1,ds=dirs(),f=mode?runs[mode][i]:{seen:[],path:[],cur:55},last=mode&&i==runs[mode].length-1
+ draw(f)
+ story(f,i)
+ Array.from($('tabs').children).forEach((el,j)=>el.classList.toggle('on',j==mode))
+ $('order').textContent=right?'向右优先':'向下优先'
+ $('side').textContent=!mode?'移动方向':dfs?'递归栈':'本层队列'
+ $('num').textContent=mode?f.box.length+' 项':'i'
+ $('rack').innerHTML=!mode?'<div id="arr">'+ds.map(([a,b,t,z],j)=>'<button onclick="at[0]='+j+';render()" class="'+(i==j?'on':'')+'"><span>'+j+'</span>'+z+' '+t+'</button>').join('')+'</div>':(dfs?f.box.slice().reverse():f.box).map((v,j)=>'<div class="cell '+(!dfs?'hi':!j?'hi':!dfs&&j==f.box.length-1?'tail':'')+'">'+xy(v)+'</div>').join('')||'<center class="muted">空</center>'
+ if(mode){if(!dfs||f.name=='入栈')Array.from($('rack').children).slice(0,dfs?1:undefined).forEach((el,j)=>{el.classList.add('enter');el.style.animationDelay=(j*35+(outgoing.length?150:0))+'ms';el.style.animationFillMode='both'});else if(f.name=='回溯')$('rack').firstElementChild?.classList.add('leave')}
+ for(const {text,rect} of outgoing){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)break
+ const cell=document.createElement('div');cell.textContent=text;cell.className='cell hi'
+ Object.assign(cell.style,{position:'fixed',pointerEvents:'none',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'})
+ document.body.append(cell)
+ cell.animate([{opacity:.85},{transform:'translateY(-18px)',opacity:0}],{duration:185,fill:'forwards'}).onfinish=()=>cell.remove()
+ }
+ $('rack').style.justifyContent=!mode?'center':dfs?'flex-end':'flex-start'
+ $('cap').textContent=!mode?'点击方向查看偏移':dfs?'栈顶在上 · 后进先出':'队首在上 · 先进先出'
+ $('stat').innerHTML=mode==2?'<span>距起点<b>'+f.k+' 步</b></span><span>本层<b>'+f.box.length+' 格</b></span><span>已发现<b>'+f.seen.length+' 格</b></span>':mode?'<span>当前位置<b>'+xy(f.cur)+'</b></span><span>已发现<b>'+f.seen.length+'</b></span><span>'+(last?'路径':dfs?'当前路径':'距起点')+'<b>'+Math.max(f.path.length-1,0)+' 步</b></span>':'<span>当前位置 <b>(5, 5)</b>　 行号向下增加，列号向右增加</span>'
+ $('legend').innerHTML=(mode==2?[['#ef5465','起点 / 出口'],['#ffce70','本层'],['#b7ddfb','之前各层']]:mode?[['#78ead0','当前路径'],['#9aafc6','已访问'],['#f0505c','出口']]:[['#508ed5','冰墙'],['#e9f5ff','通路'],['#ffce70','尝试方向']]).map(([c,v])=>'<span><i style="--c:'+c+'"></i>'+v+'</span>').join('')
+ $('algo').textContent=!mode?'方向数组':dfs?'深度优先搜索':'广度优先搜索'
+ let lines=code().map((v,j)=>'<code class="'+((j+1==f.line||mode==2&&f.k>0&&[6,13].includes(j+1))?'active':'')+'"><em>'+(j+1)+'</em>'+v.replaceAll('<','&lt;').replace(/\b(if|while|int|bool|return|true|false|for|auto|continue)\b/g,'<b>$1</b>')+'</code>')
+ if(!mode){
+ let [a,b,t]=ds[i],u=55+a*10+b,open=map[5+a][5+b]=='.'
+ $('panel').innerHTML='<div class="intro"><h2>小倔和小广要回家</h2><p>找到红格里的小木屋！<br>用 <b>x</b> 表示行，<b>y</b> 表示列。每次只移动一格。</p>'+lines.slice(0,2).join('')+'<p>同一个下标 i 对应一个方向。</p><code>int a = x + dx[i];<br>int b = y + dy[i];</code><p>当 <strong>i = '+i+'</strong> 时，向'+t+'试探。</p><code>行　5 + ('+a+') = '+(5+a)+'<br>列　5 + ('+b+') = '+(5+b)+'</code><p>目标格 <strong>'+xy(u)+'</strong> '+(open?'是通路，可以走。':'是墙，跳过。')+'</p></div>'
+ $('msg').innerHTML='<b>先试方向</b>从 (5, 5) 观察四个邻格，搜索从 (1, 1) 开始。'
+ $('desc').textContent='先算坐标，再检查边界、墙和访问标记。'
+ }else{
+ $('panel').innerHTML=lines.join('')
+ let el=$('panel').querySelector('.active');if(el&&el.offsetTop+el.offsetHeight>$('panel').offsetTop+$('panel').clientHeight)el.scrollIntoView({block:'nearest'})
+ $('msg').innerHTML='<b>'+f.name+'</b>'+f.comment
+ $('desc').innerHTML=dfs?'<b>ok</b> 表示坐标在界内、可通行且未访问。<b>goal</b> 判断是否到达 (8, 8)。<br>走不通就退回上一层，已访问标记保留。':'<b>d</b> 初值为 −1，<b>ok</b> 只允许进入未访问的通路。先记下队长 n，只处理这 n 个格子，新入队的格子留给下一层。'
+ }
+ $('steps').textContent=(i+1)+' / '+(mode?runs[mode].length:4)
+ $('prev').textContent=mode==2?'上一层':'上一步';$('prev').disabled=!i;$('play').hidden=!mode;$('play').disabled=!!last;$('play').textContent=timer?'暂停':'自动播放'
+ $('next').textContent=!mode&&i==3?'进入深搜':last?(dfs?'进入广搜':'对比结果'):mode==2?'下一层':'下一步'
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='自动播放'}
+function switchTo(m){pause();mode=m;render()}
+function reset(){pause();at[mode]=0;render()}
+function change(){pause();right=!right;at=[0,0,0];rebuild();render()}
+function next(){pause();if(!mode&&at[0]==3)return switchTo(1);if(mode&&at[mode]==runs[mode].length-1)return mode==1?switchTo(2):compare();at[mode]++;render()}
+function back(){pause();at[mode]=Math.max(0,at[mode]-1);render()}
+function toggle(){if(timer)return pause();timer=setInterval(()=>{if(++at[mode]>=runs[mode].length-1)pause();render()},mode==2?1150:showArrows?950:620);render()}
+function compare(){
+ pause();let original=right,rows=''
+ for(let first of [false,true]){
+ right=first
+ for(let bfs of [false,true]){
+ let run=search(bfs),f=run.at(-1)
+ rows+='<tr><td>'+(first?'右下左上':'下右上左')+'</td><td>'+(bfs?'BFS':'DFS')+'</td><td><b>'+(f.path.length-1)+' 步</b></td><td>'+f.seen.length+' 格</td></tr>'
+ }}
+ right=original
+ $('result').innerHTML='<h2>谁找到的路更短？</h2><table><tr><th>尝试顺序</th><th>算法</th><th>路径长度</th><th>已发现</th></tr>'+rows+'</table><p>从 (1, 1) 到 (8, 8)，至少向下 7 步、向右 7 步。<strong>14 步</strong>就是这张图的最短距离。</p><p>DFS 沿一条分支深入，第一次找到的路受方向顺序影响。BFS 按距离逐层扩展，在每步代价相同的迷宫中保证最短路。</p><small>每发现一格消耗 1 点能量，起点也计入，回溯不扣。路径长度不含回溯。已发现统计搜索停止前标记过的不同格子，包含起点和仍在队列里的格子。</small><br><button class="go" onclick="$(\'result\').close()">继续探索</button>'
+ $('result').showModal()
+}
+let bug,frame,solved,traceBug
+function example(bfs,fixed){
+ const events=[],list=[],visited=new Set(),add=(u,note)=>events.push({u,note,list:[...list]})
+ const near=u=>[u+10,u+1,u-10,u-1].filter(v=>map[Math.floor(v/10)][v%10]=='.'&&!visited.has(v))
+ if(!bfs){
+ let u=11
+ for(let step=0;step<9;step++){
+ list.push(u);if(fixed)visited.add(u)
+ add(u,'进入 dfs'+xy(u)+'，当前栈深 '+list.length+'。')
+ let v=near(u)[0]
+ if(v===undefined){list.pop();add(list.at(-1),'没有未访问的邻格，弹出 '+xy(u)+'，回到 '+xy(list.at(-1))+'。');break}
+ u=v
+ }
+ if(!fixed)events.at(-1).note='又回到了 (7, 1)！两个格子反复调用，栈还在增长。演示在这里暂停。'
+ }else{
+ list.push(11);if(fixed)visited.add(11);add(11,'起点入队。')
+ for(let j=0;j<3;j++){
+ let u=list.shift();visited.add(u);add(u,'取出队首 '+xy(u)+'，检查相邻格子。')
+ for(let v of near(u)){
+ if(fixed)visited.add(v)
+ list.push(v);add(v,'从 '+xy(u)+' 发现 '+xy(v)+'，加入队尾。')
+ }}
+ if(fixed)add(22,'从 (1, 2) 也能走到 (2, 2)，但它已标记，跳过。')
+ else events.at(-1).note='(2, 2) 从两条路被发现，队列中出现了两份相同的坐标。'
+ }
+ return events
+}
+function challenge(b){
+ pause();bug=b;solved=false;frame=0;traceBug=example(b,false)
+ if(!$('debug').open)$('debug').showModal()
+ debugView()
+}
+function debugMove(n){frame=Math.min(traceBug.length-1,Math.max(0,n));debugView()}
+function debugView(){
+ const f=traceBug[frame],last=frame==traceBug.length-1,repeat=v=>f.list.indexOf(v)!=f.list.lastIndexOf(v)
+ let svg=''
+ for(let i=0;i<100;i++){
+ let [x,y]=loc(i),wall=map[Math.floor(i/10)][i%10]=='#',c=wall?'#366599':repeat(i)?'#fe6b7c':i===f.u?'#ffcb67':f.list.includes(i)?'#69e4ce':'#dfedfa'
+ svg+='<rect x="'+(x-25)+'" y="'+(y-25)+'" width="50" height="50" rx="5" fill="'+c+'"/>'
+ if(i==88)svg+='<g transform="translate('+x+' '+y+')">'+hut+'</g>'
+ if(i==f.u)svg+='<g transform="translate('+x+' '+y+') scale(.88)">'+hero(bug,repeat(i)?'stuck':'walk')+'</g>'
+ }
+ const codeBug=bug?(solved?'u = q.front(); q.pop();\nfor (auto v : adj[u])\n  if (!vis[v]) {\n    <mark class="fixed">vis[v] = true;</mark>\n    q.push(v);\n  }':'u = q.front(); q.pop();\n<mark>vis[u] = true;</mark>\nfor (auto v : adj[u])\n  if (!vis[v]) q.push(v);'):'void dfs(int u) {\n  '+(solved?'<mark class="fixed">vis[u] = true;</mark>':'<mark>// 这里缺一行</mark>')+'\n  for (auto v : adj[u])\n    if (!vis[v]) dfs(v);\n}'
+ const options=bug?['A　只要换个方向顺序就行','B　起点和邻格都在入队时标记','C　等同一层全部处理完再标记']:['A　进入函数时就标记当前格','B　等子函数返回后再标记','C　把向上移动的方向删掉']
+ $('debug').innerHTML='<div class="row"><h2>错误程序挑战</h2><nav><button class="'+(!bug?'on':'')+'" onclick="challenge(0)">小倔 · 越走栈越高</button><button class="'+(bug?'on':'')+'" onclick="challenge(1)">小广 · 谁排了两次队？</button><button onclick="$(\'debug\').close()">关闭</button></nav></div><div id="debugGrid"><div><svg viewBox="30 30 528 528">'+svg+'</svg><small>固定按下、右、上、左探索。红格表示重复坐标。</small><p class="explain">'+f.note+'</p></div><div><b>'+(solved?'修复后 · ':'观察代码 · ')+(bug?'BFS':'DFS')+'</b><pre>'+codeBug+'</pre><small>adj[u] 表示格子 u 的可通行邻格。</small><p>'+(bug?'队列　队首 → 队尾':'递归栈　栈底 → 栈顶')+'</p><div class="chips">'+(f.list.map(v=>'<span class="'+(repeat(v)?'twice':'')+'">'+xy(v)+'</span>').join('')||'空')+'</div>'+(solved?'<b>修复成功！</b><p>'+(bug?'发现时立即标记，每个格子最多入队一次。':'进入函数就标记，遇到死路才能正常回溯。')+'</p>':last?'<strong>怎样修复这个问题？</strong><div class="choices">'+options.map((t,j)=>'<button onclick="pick('+j+',this)">'+t+'</button>').join('')+'</div><p id="why"></p>':'<p>仔细看，哪个坐标会重复出现？</p>')+'</div></div><div class="row demofoot"><span>'+(frame+1)+' / '+traceBug.length+'</span><nav><button onclick="debugMove(0)">重播</button><button onclick="debugMove(frame-1)" '+(!frame?'disabled':'')+'>上一步</button><button onclick="debugMove(999)">看结果</button><button class="go" onclick="'+(last&&solved?'challenge(1-bug)':'debugMove(frame+1)')+'" '+(last&&!solved?'disabled':'')+'>'+(last&&solved?'另一关':'下一步')+'</button></nav></div>'
+}
+function pick(j,el){
+ if(j!==bug){el.classList.add('wrong');$('why').textContent=bug?'同一层的两个格子，可能在出队前就发现了同一个邻居。':'相邻两格可以互相调用，第一次返回前就会重复进入。';return}
+ solved=true;traceBug=example(bug,true);frame=traceBug.length-1;ping(784);debugView()
+}
+document.onkeydown=e=>{if($('result').open||$('debug').open||e.repeat)return;if(['ArrowRight','ArrowLeft',' '].includes(e.key)){e.preventDefault();e.key=='ArrowLeft'?back():next()}}
+rebuild();render()
+</script></html>
