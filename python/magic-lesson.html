@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>AI 魔法师学院 · 课堂大纲与教师手册</title><style>body{font:17px/1.78 'Microsoft YaHei',sans-serif;max-width:900px;margin:auto;padding:4vw;background:#f7f7ff;color:#252746}header{background:#201f4b;padding:30px;color:white;border-radius:20px}h1{font-size:32px;margin:0}h2{font-size:23px;color:#52449f;border-top:1px solid #cbcbea;margin:36px 0 18px;padding-top:20px;break-after:avoid}h3{font-size:18px}b{color:#196b71}pre{padding:22px;overflow:auto;background:#171939;color:#9df3e0;font:16px/1.55 Consolas,monospace;border-radius:12px;break-inside:avoid}nav{position:sticky;top:0;background:#f7f7ff;padding:14px 0}a{display:inline-block;color:#504092;padding:5px 12px;margin:2px;text-decoration:none;background:#e5e3fa;border-radius:8px}h2{scroll-margin-top:135px}@media print{nav{display:none}body{font-size:12px}pre{color:black;background:white;white-space:pre-wrap}header{color:black}}</style><body><header><h1 id="s0">AI 魔法师学院｜一堂手势编程课</h1><p id="s1">Python × 计算机视觉　 /　 小学高年级至初中　 /　 50 分钟示范课</p></header><nav><a href="#s25">01</a><a href="#s31">02</a><a href="#s37">03</a><a href="#s46">04</a><a href="#s55">05</a><a href="#s64">06</a><a href="#s73">07</a><a href="#s82">08</a><a href="#s91">09</a><a href="#s2">回到开头</a></nav><h2 id="s2">设计主线</h2><p id="s3">如何让同一个张掌动作，在不同战况下产生不同效果？让学生沿着“观察画面 → 读取标签 → 编写分支 → 检验效果 → 修改规则”的顺序完成作品。</p><p id="s4">先修要求　会用变量、字符串、比较运算和基础函数调用。教师封装视觉模型、敌人移动、瞄准、弹道、碰撞、单体冻结和护盾。学生只编写 update 中的规则。</p><p id="s5">学习成果　能解释 AI 感知与 Python 决策的分工，能独立补全多分支规则，能用同组实验数据解释门槛的影响，能展示一次基于战况的策略调整。</p><h2 id="s6">面试演示｜三分钟路线</h2><p id="s7">0:00–0:40　打开 02 展示 21 点，切到 04，同一张掌先发火球，再改成冰冻。请面试官预测效果。</p><p id="s8">0:40–1:35　打开 05，红弹飞出后先冻结再开盾。让学生用时间顺序解释为什么需要两种技能。</p><p id="s9">1:35–2:20　打开 08，展示一次真实采样和同组门槛重算。可以事先用同一会话采样，不将模拟数据当成真实 AI 结果。</p><p id="s10">2:20–3:00　打开 09，展示张掌优先防御的分支，再解释怎样用边界用例和学生口述评价学习效果。</p><h2 id="s11">课前准备与操作</h2><p id="s12">提前检查镜头、光线和手势。无镜头可用 1–5 依次模拟握拳、张掌、剪刀手、拇指向上、拇指向下。按住约半秒，松开后再切换。编辑时暂停，Tab 跳空，F5 应用，F6 测评并应用，Esc 离开编辑。切换教学环节会重置战斗。</p><p id="s13">01–03 和 08 静态观察。04–07 慢速对练，单怪首次约 5 秒发弹，之后每 9 秒一次。09 和自由挑战进行三波战斗。怪物蓄力预警 1.5 秒，子弹飞行约 2 秒。</p><p id="s14">握拳每秒恢复 20 法力。火球耗 20，伤害 25。冰冻耗 30，冻结最近一只 3 秒。治愈耗 40，最多恢复 20 点生命。防御耗 35，持续 3 秒，仅挡弹，不反弹，不抵挡近身撞击。</p><h2 id="s15">课堂节奏｜九个环节</h2><p id="s16">00–03 分钟　魔法师的眼睛　·　电脑能直接看懂“发射火球”的意思吗？</p><p id="s17">03–07 分钟　看不见的骨架　·　手指弯曲时，哪些点移动得最多？</p><p id="s18">07–11 分钟　AI 的语言　·　AI 用什么告诉 Python 我握拳了？</p><p id="s19">11–16 分钟　第一颗火球　·　同样是张掌，能不能改成冰冻？</p><p id="s20">16–23 分钟　解锁五种魔法　·　怪物已经冻住了，水晶为什么还会掉血？</p><p id="s21">23–28 分钟　魔力危机　·　法力恰好是 20，能发火球吗？</p><p id="s22">28–33 分钟　失控的魔法　·　为什么每一帧都看见手掌，却只发一次火球？</p><p id="s23">33–42 分钟　AI 也会犯错　·　提高置信度门槛，一定更好吗？</p><p id="s24">42–50 分钟　毕业挑战　·　张掌时，如果子弹已经飞过来，我应该先防御还是先攻击？</p><h2 id="s25">01　魔法师的眼睛　 /　3 分钟</h2><p id="s26"><b>提问</b>　电脑能直接看懂“发射火球”的意思吗？</p><p id="s27"><b>教师演示</b>　先张掌发出一颗火球，再把手移出画面。把右侧切到原始画面。</p><p id="s28"><b>学生操作</b>　同伴一人做动作，一人描述摄像头收到了什么。试试换手。</p><p id="s29"><b>观察与纠错</b>　能区分图像和技能。没有画面时先看是否选了模拟输入，模拟不会产生真实图像。</p><p id="s30"><b>衔接</b>　输入是画面，程序如何知道哪一部分是手？</p><h2 id="s31">02　看不见的骨架　 /　4 分钟</h2><p id="s32"><b>提问</b>　手指弯曲时，哪些点移动得最多？</p><p id="s33"><b>教师演示</b>　打开关键点层，示范弯曲食指，保持手腕不动。</p><p id="s34"><b>学生操作</b>　找出指尖、关节与手腕。遮挡一根手指，观察连线。</p><p id="s35"><b>观察与纠错</b>　能指认关键点，知道点位是模型估计。遮住后连线仍在，不代表模型看清了手。</p><p id="s36"><b>衔接</b>　Python 需要处理 21 个点吗？先读模型给出的标签。</p><h2 id="s37">03　AI 的语言　 /　4 分钟</h2><p id="s38"><b>提问</b>　AI 用什么告诉 Python 我握拳了？</p><p id="s39"><b>教师演示</b>　切换到识别决策层，对比 fist 和 open_palm。展示变量 g。</p><p id="s40"><b>学生操作</b>　点读取接口填空，F6 检查后握拳，观察法力。松手再看变化。</p><p id="s41"><b>观察与纠错</b>　能说出 g 保存的是手势字符串。只写方法名却不带括号时，程序并没有取得结果。</p><p id="s42"><b>衔接</b>　标签已经有了，谁规定张掌一定要发火球？</p><h3 id="s43">学生练习</h3><pre id="s44">def update(magic):
+    g = ____
+    if g == &quot;fist&quot;:
+        magic.charge_energy()</pre><p id="s45"><b>依次填入</b>　magic.get_gesture()</p><h2 id="s46">04　第一颗火球　 /　5 分钟</h2><p id="s47"><b>提问</b>　同样是张掌，能不能改成冰冻？</p><p id="s48"><b>教师演示</b>　先看慢速对练。用教师演示调出典型错误，让学生先预测哪种手势会误触发。</p><p id="s49"><b>学生操作</b>　恢复练习，点火球填空，F6。把调用换成冰冻，F5 再试。最后恢复火球。</p><p id="s50"><b>观察与纠错</b>　标签相同而效果改变。把 == 写成 != 时，先读失败样例。自创映射用 F5，原题用 F6。</p><p id="s51"><b>衔接</b>　怪物开始蓄力了，只会进攻够不够？</p><h3 id="s52">学生练习</h3><pre id="s53">def update(magic):
+    g = magic.get_gesture()
+    if g == &quot;open_palm&quot;:
+        ____</pre><p id="s54"><b>依次填入</b>　magic.cast_fireball()</p><h2 id="s55">05　解锁五种魔法　 /　7 分钟</h2><p id="s56"><b>提问</b>　怪物已经冻住了，水晶为什么还会掉血？</p><p id="s57"><b>教师演示</b>　按重玩。第一轮看到红色叹号就用剪刀手，观察移动和蓄力暂停。第二轮等红弹飞出再冻，观察已发射的弹。</p><p id="s58"><b>学生操作</b>　用 elif 补全冰冻、治愈、防御并按 F6。先让一发打中，拇指向上回血。握拳补蓝，下一发出现后拇指向下拦截。</p><p id="s59"><b>观察与纠错</b>　能解释冰冻控制一只怪物，护盾拦截在途弹，治愈修复已受伤的水晶。若没施法，检查法力、冷却和上次手势是否已松开。</p><p id="s60"><b>衔接</b>　如果 AI 识别正确，为什么有时仍然不能释放技能？</p><h3 id="s61">学生练习</h3><pre id="s62">def update(magic):
+    g = magic.get_gesture()
+    if g == &quot;fist&quot;:
+        magic.charge_energy()
+    elif g == &quot;open_palm&quot;:
+        magic.cast_fireball()
+    elif g == &quot;victory&quot;:
+        ____
+    elif g == &quot;thumb_up&quot;:
+        ____
+    elif g == &quot;thumb_down&quot;:
+        ____</pre><p id="s63"><b>依次填入</b>　magic.cast_ice()　 /　magic.heal()　 /　magic.shield()</p><h2 id="s64">06　魔力危机　 /　5 分钟</h2><p id="s65"><b>提问</b>　法力恰好是 20，能发火球吗？</p><p id="s66"><b>教师演示</b>　给出法力 19、20、21，请学生先投票。演示把 &gt;= 改成 &gt; 再测评。</p><p id="s67"><b>学生操作</b>　补上法力条件，按 F6 查看边界结果，再解释哪一组能区分两种写法。</p><p id="s68"><b>观察与纠错</b>　能解释 20 可以，19 不可以。引擎会兜底拦截余额不足，测评单独检查学生是否写出了判断。</p><p id="s69"><b>衔接</b>　法力够发四次，张掌保持两秒会发生什么？</p><h3 id="s70">学生练习</h3><pre id="s71">def update(magic):
+    g = magic.get_gesture()
+    if ____:
+        if g == &quot;open_palm&quot;:
+            magic.cast_fireball()</pre><p id="s72"><b>依次填入</b>　magic.mana &gt;= 20</p><h2 id="s73">07　失控的魔法　 /　5 分钟</h2><p id="s74"><b>提问</b>　为什么每一帧都看见手掌，却只发一次火球？</p><p id="s75"><b>教师演示</b>　打开教师演示，点逐帧对比。张掌保持两秒，比较假设每帧触发次数与实际火球数。</p><p id="s76"><b>学生操作</b>　补出 ready 调用。F6 后试验保持、松手、再次张掌。观察冷却条。</p><p id="s77"><b>观察与纠错</b>　能区分冷却完成与新手势。ready 只查询计时状态。保持不松手不会自动连发。</p><p id="s78"><b>衔接</b>　如果一直没触发，也可能是识别分数过低。怎样验证？</p><h3 id="s79">学生练习</h3><pre id="s80">def update(magic):
+    g = magic.get_gesture()
+    if ____:
+        if g == &quot;open_palm&quot;:
+            magic.cast_fireball()</pre><p id="s81"><b>依次填入</b>　magic.ready(&quot;fireball&quot;)</p><h2 id="s82">08　AI 也会犯错　 /　9 分钟</h2><p id="s83"><b>提问</b>　提高置信度门槛，一定更好吗？</p><p id="s84"><b>教师演示</b>　切换真实 AI。目标固定为张掌，先将门槛填为 0.7，按 F6。只改变一个条件，保持手与镜头距离相近。</p><p id="s85"><b>学生操作</b>　在正常、倾斜、遮挡三种条件下各做 3 次。每次点开始检测，倒计时 2 秒结束时保持手势。点编辑门槛，分别试 0.5 和 0.9，F6 重算同一批样本。</p><p id="s86"><b>观察与纠错</b>　比较正确、误判和未识别。未达门槛或无有效类别计为未识别，正确率等于正确次数除以总次数。3 次仅用于课堂观察。模拟值无法验证模型效果。</p><p id="s87"><b>衔接</b>　能不能让一个手势根据战况选择魔法？</p><h3 id="s88">学生练习</h3><pre id="s89">def update(magic):
+    g = magic.get_gesture()
+    if magic.get_confidence() &gt;= ____:
+        if g == &quot;open_palm&quot;:
+            magic.cast_fireball()</pre><p id="s90"><b>依次填入</b>　0.7</p><h2 id="s91">09　毕业挑战　 /　8 分钟</h2><p id="s92"><b>提问</b>　张掌时，如果子弹已经飞过来，我应该先防御还是先攻击？</p><p id="s93"><b>教师演示</b>　进入 09 后点代码暂停战斗。先按默认映射演示，再给出低血、来弹和常规三种状态。</p><p id="s94"><b>学生操作</b>　在张掌分支中加入状态判断，预测两个条件同时成立时谁先执行。F5 应用，点重玩。尝试守住三波并向同伴解释一次修改。</p><p id="s95"><b>观察与纠错</b>　说明 AI 识别了什么、Python 选择了什么、结果是否符合预期。F6 检查常规运行与蓄能、进攻能力，实际决策另看现场表现。</p><p id="s96"><b>复盘</b>　离堂题：如果手势标签正确却没有回血，至少提出两种解释和验证方法。</p><h3 id="s97">教师参考｜先治愈，再进攻</h3><pre id="s98">def update(magic):
+    g = magic.get_gesture()
+    if g == &quot;fist&quot;:
+        magic.charge_energy()
+    elif g == &quot;open_palm&quot;:
+        if magic.hp &lt; 40 and magic.mana &gt;= 40:
+            magic.heal()
+        else:
+            magic.cast_fireball()
+    elif g == &quot;victory&quot;:
+        magic.cast_ice()
+    elif g == &quot;thumb_up&quot;:
+        magic.heal()
+    elif g == &quot;thumb_down&quot;:
+        magic.shield()
+</pre><h3 id="s99">创作拓展｜替换张掌分支</h3><pre id="s100">    elif g == &quot;open_palm&quot;:
+        if magic.incoming_attack() and magic.mana &gt;= 35 and magic.ready(&quot;shield&quot;):
+            magic.shield()
+        elif magic.hp &lt; 40 and magic.mana &gt;= 40 and magic.ready(&quot;heal&quot;):
+            magic.heal()
+        else:
+            magic.cast_fireball()</pre><p id="s101">incoming_attack() 只表示有在途弹。没有来弹时才考虑低血治疗或进攻。组合条件较长时可以先将结果保存到变量。</p><h2 id="s102">评价与课后迭代</h2><p id="s103">四项各 0–2 分。能独立完成得 2 分，提示后完成得 1 分，尚未完成得 0 分。分别评价能否解释识别链路、补全手势映射、分析实验数据、展示自创规则。通关只作为作品表现的一部分。</p><p id="s104">记录首次独立通过的环节和需要提示的错因。若多人混淆冻结与护盾，下一轮先做“发射前与发射后”对照。若大量错误出现在法力 20 的边界，增加一次手算预测再运行。</p><h2 id="s105">六课时课程规划｜供面试追问</h2><p id="s106">1 认识视觉输入与关键点　 /　 2 手势字符串与多分支　 /　 3 法力管理与边界　 /　 4 时间状态与冷却　 /　 5 识别实验与个性化规则　 /　 6 三波挑战、测试与作品讲解。上面的九个环节合为一堂示范课。</p></body></html>
